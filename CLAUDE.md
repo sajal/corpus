@@ -20,9 +20,15 @@ Read [ARCHITECTURE.md](ARCHITECTURE.md) before making design decisions — it de
 - Never write compiled artifacts into the working tree — no binaries in the repo root or package directories. All build/test binaries go to `build/` (gitignored): `go build -o build/ ./...`, and for compiled test binaries `go test -c -o build/ ./path/to/pkg`.
 - Keep README.md current: after any change that affects goals, features, status, or usage, update README.md in the same change.
 - Data files on disk outlive releases. Corpus must always be able to read data written by every past release: any change to the on-disk format (record fields, file naming, partitioning, directory layout) must ship with a migration path for existing data — either transparent read-compatibility or an explicit `corpus migrate` step. Never make a format change that strands old files.
+- Keep `corpus.example.toml` (repo root) in sync with the config the code actually reads: every option present, each with a comment explaining what it does, and its default value or a realistic example (placeholder credentials only, never real secrets). Any change that adds, removes, or alters a config option updates the example file in the same change.
 
 ## Structure
 
-- `cmd/corpus/` — main entrypoint (currently a placeholder; the MCP server is not implemented yet).
+- `cmd/corpus/` — CLI (`corpus serve -config corpus.toml`).
+- `internal/core/` — `Record` (the storage unit: `ts`/`id`/`data`) and config loading.
+- `internal/store/` — flat-file engine: append-only NDJSON, one file per stream per UTC day, last-wins dedup by record ID on read.
+- `internal/timeline/` — the `corpus/timezone` timeline stream; resolves which local timezone is in effect at any instant.
+- `internal/mcp/` — MCP server (official `modelcontextprotocol/go-sdk`, streamable HTTP, bearer auth; no unauthenticated mode).
+- `internal/web/` — owner-facing web UI + JSON API (`/api/localtime`).
 
-Update this file with architecture notes as the server implementation takes shape.
+To run locally: `cp corpus.example.toml corpus.toml`, set `bearer_token`, then `go run ./cmd/corpus serve`. `corpus.toml` and `data/` are gitignored.

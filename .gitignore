@@ -27,6 +27,10 @@ go.work.sum
 # env file
 .env
 
+# local config (contains secrets) and local data
+corpus.toml
+/data/
+
 # Editor/IDE
 # .idea/
 # .vscode/

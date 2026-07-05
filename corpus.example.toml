@@ -1,0 +1,29 @@
+# corpus configuration.
+#
+# Copy this file to corpus.toml and edit. Every option is listed here with
+# its default value (commented out) or a placeholder you must change.
+# corpus.toml typically contains secrets — keep it out of version control
+# (it is gitignored).
+
+# Directory holding all data files. This is the unit of backup (restic it).
+# Safe to relocate; corpus never writes data anywhere else.
+#data_dir = "data"
+
+# Fallback IANA timezone: used for instants before the first record in the
+# corpus/timezone timeline stream. Once the timeline has entries, they win.
+#timezone = "UTC"
+
+[server]
+# Owner-facing web UI. Read-only; intended to stay private (bind to
+# localhost, a VPN interface, or put an authenticating proxy in front).
+#web_listen = "127.0.0.1:8080"
+
+# MCP endpoint for AI agents (streamable HTTP). Designed to be exposed
+# publicly (claude.ai needs to reach it over https — terminate TLS in a
+# reverse proxy). Set to "" to disable.
+#mcp_listen = "127.0.0.1:8081"
+
+# Bearer token protecting the MCP endpoint. Required when mcp_listen is
+# set — the MCP endpoint has no unauthenticated mode. Generate one with:
+#   openssl rand -hex 32
+bearer_token = "CHANGE-ME"

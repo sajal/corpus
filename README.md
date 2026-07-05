@@ -21,4 +21,11 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the system design.
 
 ## Status
 
-Design phase. No implementation yet.
+Early bootstrap. Working so far:
+
+- Flat-file store engine (append-only NDJSON, partitioned per stream per UTC day).
+- The `corpus/timezone` timeline stream, with local time resolved through it.
+- MCP endpoint (streamable HTTP, bearer-token auth) with `set_timezone` and `get_local_time` tools.
+- Web server with a local-time page (`/`) and `GET /api/localtime`.
+
+Run it: `cp corpus.example.toml corpus.toml`, edit (at minimum set `bearer_token`), then `go run ./cmd/corpus serve`.

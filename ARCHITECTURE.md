@@ -186,7 +186,7 @@ Dependency direction: `mcp`, `web`, `source` → `core`/`store`/`pipeline`. Sour
 
 ## Configuration
 
-Single TOML file (`corpus.toml`): data dir, listen addresses, auth token, then one stanza per enabled source with its credentials/schedule. Secrets stay in the config file or referenced env vars — never in `data/`.
+Single TOML file (`corpus.toml`): data dir, listen addresses, auth token, then one stanza per enabled source with its credentials/schedule. Secrets stay in the config file or referenced env vars — never in `data/`. A fully commented `corpus.example.toml` at the repo root documents every option with its default or a realistic placeholder, and is kept in sync with the code as part of any config change.
 
 ## Backup story
 
