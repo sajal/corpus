@@ -188,6 +188,10 @@ Dependency direction: `mcp`, `web`, `source` → `core`/`store`/`pipeline`. Sour
 
 Single TOML file (`corpus.toml`): data dir, listen addresses, auth token, then one stanza per enabled source with its credentials/schedule. Secrets stay in the config file or referenced env vars — never in `data/`. A fully commented `corpus.example.toml` at the repo root documents every option with its default or a realistic placeholder, and is kept in sync with the code as part of any config change.
 
+## Deployment
+
+A single static binary (`CGO_ENABLED=0`, tzdata embedded as a fallback — the OS zoneinfo database takes precedence when present). Reference setup in `deploy/`: systemd runs corpus as an unprivileged user with config and data colocated in `/var/lib/corpus`, both listeners bound to localhost, and nginx in front with two vhosts — internal for the web UI, public HTTPS for the MCP endpoint only. TLS terminates at nginx (certificate provisioning is the operator's concern); corpus enforces bearer auth itself, so a misconfigured proxy never exposes an open endpoint.
+
 ## Backup story
 
 The backup unit is the `data/` directory. Because past files are immutable and appends are line-oriented, restic snapshots are small and fast. `cache/` and anything reproducible is kept outside `data/`. `data/_state/` (cursors, OAuth tokens) is included so a restore resumes syncing cleanly.

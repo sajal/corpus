@@ -12,12 +12,20 @@ import (
 	"syscall"
 	"time"
 
+	// Fallback tzdata: the timezone timeline depends on time.LoadLocation,
+	// which prefers the OS zoneinfo database but falls back to this embedded
+	// copy on hosts that have none installed.
+	_ "time/tzdata"
+
 	"github.com/sajal/corpus/internal/core"
 	"github.com/sajal/corpus/internal/mcp"
 	"github.com/sajal/corpus/internal/store"
 	"github.com/sajal/corpus/internal/timeline"
 	"github.com/sajal/corpus/internal/web"
 )
+
+// version is stamped by the Makefile via -ldflags "-X main.version=...".
+var version = "dev"
 
 func main() {
 	log.SetFlags(log.LstdFlags | log.LUTC)
@@ -45,6 +53,8 @@ func serve(args []string) error {
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
+
+	log.Printf("corpus %s starting", version)
 
 	cfg, err := core.LoadConfig(*configPath)
 	if err != nil {

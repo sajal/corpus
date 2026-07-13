@@ -29,3 +29,12 @@ Early bootstrap. Working so far:
 - Web server with a local-time page (`/`) and `GET /api/localtime`.
 
 Run it: `cp corpus.example.toml corpus.toml`, edit (at minimum set `bearer_token`), then `go run ./cmd/corpus serve`.
+
+## Deployment
+
+Corpus deploys as a single static binary — no containers required. See
+[deploy/](deploy/) for the reference setup: a hardened systemd unit,
+config and data colocated in `/var/lib/corpus` (one restic snapshot
+captures both), and nginx with two vhosts — an internal one for the web
+UI and a public HTTPS one exposing only the MCP endpoint. TLS certificate
+management is left to the operator.

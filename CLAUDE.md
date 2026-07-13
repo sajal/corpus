@@ -30,5 +30,6 @@ Read [ARCHITECTURE.md](ARCHITECTURE.md) before making design decisions — it de
 - `internal/timeline/` — the `corpus/timezone` timeline stream; resolves which local timezone is in effect at any instant.
 - `internal/mcp/` — MCP server (official `modelcontextprotocol/go-sdk`, streamable HTTP, bearer auth; no unauthenticated mode).
 - `internal/web/` — owner-facing web UI + JSON API (`/api/localtime`).
+- `deploy/` — reference deployment: systemd unit, nginx vhosts (internal web / public MCP), deploy notes. Keep generic — no operator-specific details (cert management stays the user's concern).
 
 To run locally: `cp corpus.example.toml corpus.toml`, set `bearer_token`, then `go run ./cmd/corpus serve`. `corpus.toml` and `data/` are gitignored.

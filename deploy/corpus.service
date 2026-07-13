@@ -1,0 +1,48 @@
+# systemd unit for corpus.
+# Install: cp deploy/corpus.service /etc/systemd/system/ && systemctl daemon-reload
+# Requires a `corpus` system user (see deploy/README.md).
+
+[Unit]
+Description=corpus — personal health data repository
+Documentation=https://github.com/sajal/corpus
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=corpus
+Group=corpus
+
+# Config and data live together in /var/lib/corpus so one backup snapshot
+# captures both consistently. WorkingDirectory makes the config's default
+# relative data_dir = "data" resolve there.
+WorkingDirectory=/var/lib/corpus
+ExecStart=/usr/local/bin/corpus serve -config /var/lib/corpus/corpus.toml
+Restart=on-failure
+RestartSec=2
+
+# StateDirectory keeps /var/lib/corpus owned by the service user.
+StateDirectory=corpus
+StateDirectoryMode=0700
+
+# Hardening: corpus may write its state directory and nothing else.
+ProtectSystem=strict
+ReadWritePaths=/var/lib/corpus
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
